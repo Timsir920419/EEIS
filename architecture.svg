@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="850" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="frontendGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="apiGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#43e97b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38f9d7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="crawlerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fa709a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fee140;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dataGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#a8edea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fed6e3;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 阴影 -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="3" stdDeviation="5" flood-opacity="0.2"/>
+    </filter>
+    
+    <!-- 箭头标记 -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1200" height="850" fill="#f8fafc"/>
+  
+  <!-- 标题 -->
+  <rect x="0" y="0" width="1200" height="70" fill="url(#headerGrad)"/>
+  <text x="600" y="45" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white" text-anchor="middle">
+    EEIS 系统架构图
+  </text>
+  <text x="600" y="65" font-family="Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.8)" text-anchor="middle">
+    Early Education Information System - 早期教育信息系统
+  </text>
+  
+  <!-- ========== 用户层 ========== -->
+  <g transform="translate(500, 95)">
+    <rect x="0" y="0" width="200" height="50" rx="25" fill="#e2e8f0" filter="url(#shadow)"/>
+    <text x="100" y="30" font-family="Arial, sans-serif" font-size="14" fill="#475569" text-anchor="middle">👤 用户浏览器</text>
+  </g>
+  
+  <!-- 用户到前端箭头 -->
+  <path d="M600 150 L600 175" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- ========== 前端层 ========== -->
+  <g transform="translate(100, 180)">
+    <rect x="0" y="0" width="1000" height="160" rx="15" fill="white" stroke="#4facfe" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="1000" height="40" rx="15" fill="url(#frontendGrad)"/>
+    <rect x="0" y="25" width="1000" height="15" fill="url(#frontendGrad)"/>
+    <text x="500" y="27" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">
+      🖥️ 前端层 (Frontend) - React 18 + Vite
+    </text>
+    
+    <!-- 页面组件 -->
+    <g transform="translate(30, 55)">
+      <rect x="0" y="0" width="140" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
+      <text x="70" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">首页</text>
+      <text x="70" y="45" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">分类导航</text>
+      <text x="70" y="60" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">最新文章</text>
+      <text x="70" y="75" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">搜索入口</text>
+    </g>
+    
+    <g transform="translate(190, 55)">
+      <rect x="0" y="0" width="140" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
+      <text x="70" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">文章列表</text>
+      <text x="70" y="45" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">分页显示</text>
+      <text x="70" y="60" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">分类筛选</text>
+      <text x="70" y="75" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">ArticleList.jsx</text>
+    </g>
+    
+    <g transform="translate(350, 55)">
+      <rect x="0" y="0" width="140" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
+      <text x="70" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">文章详情</text>
+      <text x="70" y="45" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Markdown渲染</text>
+      <text x="70" y="60" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">点赞功能</text>
+      <text x="70" y="75" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">ArticleDetail.jsx</text>
+    </g>
+    
+    <g transform="translate(510, 55)">
+      <rect x="0" y="0" width="140" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
+      <text x="70" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">发布文章</text>
+      <text x="70" y="45" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">表单验证</text>
+      <text x="70" y="60" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Markdown编辑</text>
+      <text x="70" y="75" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">PublishArticle.jsx</text>
+    </g>
+    
+    <g transform="translate(670, 55)">
+      <rect x="0" y="0" width="140" height="90" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+      <text x="70" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">Header</text>
+      <text x="70" y="45" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">导航栏</text>
+      <text x="70" y="60" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Logo + 菜单</text>
+      <text x="70" y="75" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Header.jsx</text>
+    </g>
+    
+    <g transform="translate(830, 55)">
+      <rect x="0" y="0" width="140" height="90" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+      <text x="70" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">路由</text>
+      <text x="70" y="45" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">React Router</text>
+      <text x="70" y="60" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">/articles</text>
+      <text x="70" y="75" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">/publish</text>
+    </g>
+  </g>
+  
+  <!-- 前端到API箭头 -->
+  <path d="M500 345 L500 375" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M700 345 L700 375" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- ========== API层 ========== -->
+  <g transform="translate(100, 380)">
+    <rect x="0" y="0" width="600" height="160" rx="15" fill="white" stroke="#43e97b" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="600" height="40" rx="15" fill="url(#apiGrad)"/>
+    <rect x="0" y="25" width="600" height="15" fill="url(#apiGrad)"/>
+    <text x="300" y="27" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">
+      ⚙️ API层 (Backend) - Express.js + LowDB
+    </text>
+    
+    <!-- API端点 -->
+    <g transform="translate(20, 55)">
+      <rect x="0" y="0" width="130" height="90" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+      <text x="65" y="25" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">文章管理</text>
+      <text x="65" y="42" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">GET /articles</text>
+      <text x="65" y="56" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">POST /articles</text>
+      <text x="65" y="70" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">GET /articles/:id</text>
+      <text x="65" y="84" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">POST /articles/:id/like</text>
+    </g>
+    
+    <g transform="translate(160, 55)">
+      <rect x="0" y="0" width="130" height="90" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+      <text x="65" y="25" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">搜索功能</text>
+      <text x="65" y="45" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">GET /search</text>
+      <text x="65" y="62" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">?q=关键词</text>
+      <text x="65" y="79" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">标题+内容搜索</text>
+    </g>
+    
+    <g transform="translate(300, 55)">
+      <rect x="0" y="0" width="130" height="90" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+      <text x="65" y="25" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">分类管理</text>
+      <text x="65" y="45" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">GET /categories</text>
+      <text x="65" y="62" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">新闻/政策</text>
+      <text x="65" y="79" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">研究/案例</text>
+    </g>
+    
+    <g transform="translate(440, 55)">
+      <rect x="0" y="0" width="140" height="90" rx="8" fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
+      <text x="70" y="25" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#854d0e" text-anchor="middle">服务配置</text>
+      <text x="70" y="45" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">端口: 3002</text>
+      <text x="70" y="62" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">CORS启用</text>
+      <text x="70" y="79" font-family="Arial, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">JSON解析</text>
+    </g>
+  </g>
+  
+  <!-- ========== 爬虫层 ========== -->
+  <g transform="translate(750, 380)">
+    <rect x="0" y="0" width="350" height="160" rx="15" fill="white" stroke="#fa709a" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="350" height="40" rx="15" fill="url(#crawlerGrad)"/>
+    <rect x="0" y="25" width="350" height="15" fill="url(#crawlerGrad)"/>
+    <text x="175" y="27" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">
+      🕷️ 爬虫系统 (Crawler) - Node.js
+    </text>
+    
+    <!-- 爬虫模块 -->
+    <g transform="translate(15, 55)">
+      <rect x="0" y="0" width="100" height="90" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1"/>
+      <text x="50" y="25" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#9d174d" text-anchor="middle">新闻爬虫</text>
+      <text x="50" y="42" font-family="Arial, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">global-news.js</text>
+      <text x="50" y="58" font-family="Arial, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">多源聚合</text>
+      <text x="50" y="74" font-family="Arial, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">cheerio解析</text>
+    </g>
+    
+    <g transform="translate(125, 55)">
+      <rect x="0" y="0" width="100" height="90" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1"/>
+      <text x="50" y="25" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#9d174d" text-anchor="middle">定时任务</text>
+      <text x="50" y="42" font-family="Arial, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">scheduler.js</text>
+      <text x="50" y="58" font-family="Arial, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">node-cron</text>
+      <text x="50" y="74" font-family="Arial, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">自动更新</text>
+    </g>
+    
+    <g transform="translate(235, 55)">
+      <rect x="0" y="0" width="100" height="90" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1"/>
+      <text x="50" y="25" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#9d174d" text-anchor="middle">数据处理</text>
+      <text x="50" y="42" font-family="Arial, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">smart.js</text>
+      <text x="50" y="58" font-family="Arial, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">URL检查</text>
+      <text x="50" y="74" font-family="Arial, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">去重过滤</text>
+    </g>
+  </g>
+  
+  <!-- API到数据层箭头 -->
+  <path d="M400 545 L400 580" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M925 545 L925 580" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- ========== 数据层 ========== -->
+  <g transform="translate(100, 585)">
+    <rect x="0" y="0" width="1000" height="120" rx="15" fill="white" stroke="#a8edea" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="1000" height="40" rx="15" fill="url(#dataGrad)"/>
+    <rect x="0" y="25" width="1000" height="15" fill="url(#dataGrad)"/>
+    <text x="500" y="27" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#475569" text-anchor="middle">
+      💾 数据层 (Data Storage) - LowDB JSON
+    </text>
+    
+    <!-- 数据表 -->
+    <g transform="translate(150, 55)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+      <text x="100" y="22" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">📄 articles</text>
+      <text x="100" y="42" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">id, title, content, category</text>
+    </g>
+    
+    <g transform="translate(400, 55)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+      <text x="100" y="22" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#854d0e" text-anchor="middle">👤 users</text>
+      <text x="100" y="42" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">id, name, role, createdAt</text>
+    </g>
+    
+    <g transform="translate(650, 55)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+      <text x="100" y="22" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle">📂 categories</text>
+      <text x="100" y="42" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">新闻, 政策, 研究, 案例</text>
+    </g>
+  </g>
+  
+  <!-- 底部信息 -->
+  <g transform="translate(100, 720)">
+    <rect x="0" y="0" width="1000" height="110" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    
+    <text x="20" y="25" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">📋 技术栈</text>
+    
+    <g transform="translate(20, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="11" fill="#64748b">• 前端: React 18 + Vite + React Router + Lucide Icons</text>
+      <text x="0" y="32" font-family="Arial, sans-serif" font-size="11" fill="#64748b">• 后端: Express.js + LowDB + UUID</text>
+      <text x="0" y="49" font-family="Arial, sans-serif" font-size="11" fill="#64748b">• 爬虫: Node.js + Cheerio + Node-Cron + Node-Fetch</text>
+    </g>
+    
+    <g transform="translate(500, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="11" fill="#64748b">• 数据存储: JSON 文件 (LowDB)</text>
+      <text x="0" y="32" font-family="Arial, sans-serif" font-size="11" fill="#64748b">• 前端端口: 3000 (Vite Dev Server)</text>
+      <text x="0" y="49" font-family="Arial, sans-serif" font-size="11" fill="#64748b">• API端口: 3002 (Express Server)</text>
+    </g>
+  </g>
+  
+  <!-- 版权信息 -->
+  <text x="600" y="840" font-family="Arial, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">
+    Generated by Xiaoxia 🦐 | EEIS Architecture | 2026
+  </text>
+</svg>

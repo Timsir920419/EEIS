@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>EEIS 测试页</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 20px auto; background: #000; color: #fff; }
+    .card { background: #1d1d1f; padding: 16px; margin: 12px 0; border-radius: 8px; }
+    .external { color: #2997ff; }
+    pre { background: #333; padding: 10px; border-radius: 4px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>EEIS 数据测试</h1>
+  <div id="status">加载中...</div>
+  <div id="articles"></div>
+
+  <script>
+    fetch('http://localhost:3002/api/articles?limit=20')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('status').innerHTML = 
+          `<p>✅ 总文章: <strong>${data.total}</strong> 篇</p>`;
+
+        const grouped = {};
+        data.data.forEach(a => {
+          if (!grouped[a.category]) grouped[a.category] = [];
+          grouped[a.category].push(a);
+        });
+
+        let html = '';
+        ['新闻', '政策', '研究', '案例'].forEach(cat => {
+          const articles = grouped[cat] || [];
+          html += `<h2>${cat} (${articles.length}篇)</h2>`;
+          articles.slice(0, 5).forEach(a => {
+            const ext = a.isExternal ? '🔗' : '📄';
+            html += `<div class="card">
+              <div>${ext} <strong>${a.title}</strong></div>
+              <div style="color:#86868b;font-size:13px;margin-top:8px">
+                来源: ${a.source || a.author} | 
+                ${a.isExternal ? '<span class="external">外部链接</span>' : '内部文章'}
+              </div>
+            </div>`;
+          });
+        });
+
+        document.getElementById('articles').innerHTML = html;
+      })
+      .catch(e => {
+        document.getElementById('status').innerHTML = 
+          `<p style="color:red">❌ 错误: ${e.message}</p>
+           <p>请确保后端运行在 http://localhost:3002</p>`;
+      });
+  </script>
+</body>
+</html>
