@@ -1,146 +1,66 @@
 const express = require('express')
 const cors = require('cors')
-const { Low } = require('lowdb')
-const { JSONFile } = require('lowdb/node')
+const { createClient } = require('@supabase/supabase-js')
 const { v4: uuidv4 } = require('uuid')
-const path = require('path')
 
 const app = express()
 app.use(cors())
 app.use(express.json())
 
-// 数据库
-const dbFile = path.join(__dirname, '../data/db.json')
-const adapter = new JSONFile(dbFile)
-const db = new Low(adapter, {
-  articles: [],
-  users: [],
-  categories: ['新闻', '政策', '研究', '案例']
-})
+// Supabase 配置
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://escuzgcpvozxljpgapxp.supabase.co'
+const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || ''
 
-// 初始化数据库
-async function initDB() {
-  await db.read()
-  
-  // 如果没有文章，添加示例数据
-  if (db.data.articles.length === 0) {
-    db.data.articles = [
-      {
-        id: uuidv4(),
-        title: '教育部发布学前教育新政策',
-        content: `# 教育部发布学前教育新政策
+const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY)
 
-## 政策背景
-
-教育部近日发布关于学前教育改革发展的指导意见，强调要科学保教，防止和纠正幼儿园"小学化"倾向。
-
-## 主要内容
-
-1. **科学保教**：坚持以游戏为基本活动，保护幼儿好奇心和学习兴趣
-2. **规范办学**：严格幼儿园准入管理，规范招生行为
-3. **质量提升**：加强教师队伍建设，提高保教质量
-4. **家园共育**：建立家园合作机制，形成教育合力
-
-## 政策意义
-
-这一政策的出台，标志着我国学前教育进入了高质量发展新阶段。`,
-        category: '政策',
-        author: 'EEIS编辑部',
-        authorId: 'admin',
-        cover: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80',
-        createdAt: new Date().toISOString(),
-        views: 128,
-        likes: 45
-      },
-      {
-        id: uuidv4(),
-        title: '芬兰教育模式在中国幼儿园实践',
-        content: `# 芬兰教育模式在中国幼儿园实践
-
-## 背景
-
-芬兰教育以其独特的理念和实践闻名全球，特别是"游戏即学习"的教育观念。
-
-## 实践探索
-
-多地幼儿园引入芬兰教育理念，开展以下实践：
-
-- **现象教学法**：以主题整合多学科学习
-- **户外教育**：每天至少2小时户外活动
-- **个性化学习**：尊重每个孩子的节奏
-
-## 成效
-
-实践表明，参与项目的幼儿在学习主动性、创造力方面显著提升。`,
-        category: '案例',
-        author: '教育观察',
-        authorId: 'user1',
-        cover: 'https://images.unsplash.com/photo-1588072432836-e10032774350?w=800&q=80',
-        createdAt: new Date(Date.now() - 86400000).toISOString(),
-        views: 89,
-        likes: 32
-      },
-      {
-        id: uuidv4(),
-        title: '游戏化学习对幼儿认知发展的影响研究',
-        content: `# 游戏化学习对幼儿认知发展的影响研究
-
-## 摘要
-
-本研究采用纵向追踪设计，考察游戏化学习方式对3-6岁儿童认知发展的影响。
-
-## 研究方法
-
-- 样本：200名3-6岁幼儿
-- 周期：12个月追踪
-- 测量：认知能力测验、行为观察、家长问卷
-
-## 主要发现
-
-1. 游戏化学习显著提升幼儿的问题解决能力
-2. 社交游戏促进语言和情感能力发展
-3. 教师引导是关键变量
-
-## 建议
-
-建议幼儿园在日常教学中增加游戏化学习环节。`,
-        category: '研究',
-        author: '张教授',
-        authorId: 'user2',
-        cover: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=800&q=80',
-        createdAt: new Date(Date.now() - 172800000).toISOString(),
-        views: 156,
-        likes: 67
-      }
-    ]
-    await db.write()
-  }
+// 分类映射（中文 -> 英文）
+const categoryMap = {
+  '新闻': 'news',
+  '政策': 'policy',
+  '研究': 'research',
+  '案例': 'cases'
 }
 
-initDB()
+const categoryMapReverse = {
+  'news': '新闻',
+  'policy': '政策',
+  'research': '研究',
+  'cases': '案例'
+}
 
 // ========== API ==========
 
 // 获取文章列表
 app.get('/api/articles', async (req, res) => {
-  await db.read()
-  const { category, page = 1, limit = 10 } = req.query
-  
-  let articles = db.data.articles
-  
+  const { category, page = 1, limit = 100 } = req.query
+  const offset = (page - 1) * limit
+
+  let query = supabase
+    .from('articles')
+    .select('*', { count: 'exact' })
+    .order('created_at', { ascending: false })
+    .range(offset, offset + parseInt(limit) - 1)
+
   if (category) {
-    articles = articles.filter(a => a.category === category)
+    query = query.eq('category', category)
   }
-  
-  // 按时间倒序
-  articles = articles.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-  
-  const start = (page - 1) * limit
-  const paginated = articles.slice(start, start + parseInt(limit))
-  
+
+  const { data, error, count } = await query
+
+  if (error) {
+    return res.status(500).json({ error: error.message })
+  }
+
+  // 转换字段名以兼容前端
+  const articles = data.map(a => ({
+    ...a,
+    createdAt: a.created_at,
+    publishedAt: a.published_at
+  }))
+
   res.json({
-    data: paginated,
-    total: articles.length,
+    data: articles,
+    total: count,
     page: parseInt(page),
     limit: parseInt(limit)
   })
@@ -148,87 +68,129 @@ app.get('/api/articles', async (req, res) => {
 
 // 获取单篇文章
 app.get('/api/articles/:id', async (req, res) => {
-  await db.read()
-  const article = db.data.articles.find(a => a.id === req.params.id)
-  
-  if (!article) {
+  const { data, error } = await supabase
+    .from('articles')
+    .select('*')
+    .eq('id', req.params.id)
+    .single()
+
+  if (error || !data) {
     return res.status(404).json({ error: '文章不存在' })
   }
-  
+
   // 增加阅读量
-  article.views = (article.views || 0) + 1
-  await db.write()
-  
-  res.json(article)
+  await supabase
+    .from('articles')
+    .update({ views: (data.views || 0) + 1 })
+    .eq('id', req.params.id)
+
+  res.json({
+    ...data,
+    createdAt: data.created_at,
+    publishedAt: data.published_at
+  })
 })
 
 // 发布文章
 app.post('/api/articles', async (req, res) => {
-  await db.read()
-  
-  const { title, content, category, author, authorId, cover } = req.body
-  
-  if (!title || !content || !category) {
-    return res.status(400).json({ error: '缺少必要字段' })
+  const { title, content, category, author, authorId, cover, summary, source, url, tags, publishedAt } = req.body
+
+  if (!title) {
+    return res.status(400).json({ error: '缺少标题' })
   }
-  
+
   const article = {
     id: uuidv4(),
     title,
-    content,
-    category,
+    content: content || '',
+    summary: summary || '',
+    category: category || 'news',
+    source: source || '',
+    url: url || '',
+    tags: tags || [],
     author: author || '匿名用户',
-    authorId: authorId || 'guest',
+    author_id: authorId || 'guest',
     cover: cover || '',
-    createdAt: new Date().toISOString(),
     views: 0,
-    likes: 0
+    likes: 0,
+    published_at: publishedAt || null,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString()
   }
-  
-  db.data.articles.push(article)
-  await db.write()
-  
-  res.json(article)
+
+  const { data, error } = await supabase
+    .from('articles')
+    .insert(article)
+    .select()
+    .single()
+
+  if (error) {
+    return res.status(500).json({ error: error.message })
+  }
+
+  res.json({
+    ...data,
+    createdAt: data.created_at,
+    publishedAt: data.published_at
+  })
 })
 
 // 点赞
 app.post('/api/articles/:id/like', async (req, res) => {
-  await db.read()
-  const article = db.data.articles.find(a => a.id === req.params.id)
-  
+  // 先获取当前点赞数
+  const { data: article } = await supabase
+    .from('articles')
+    .select('likes')
+    .eq('id', req.params.id)
+    .single()
+
   if (!article) {
     return res.status(404).json({ error: '文章不存在' })
   }
-  
-  article.likes = (article.likes || 0) + 1
-  await db.write()
-  
-  res.json({ likes: article.likes })
+
+  const newLikes = (article.likes || 0) + 1
+
+  await supabase
+    .from('articles')
+    .update({ likes: newLikes })
+    .eq('id', req.params.id)
+
+  res.json({ likes: newLikes })
 })
 
 // 获取分类
 app.get('/api/categories', async (req, res) => {
-  await db.read()
-  res.json(db.data.categories)
+  res.json(['新闻', '政策', '研究', '案例'])
 })
 
 // 搜索
 app.get('/api/search', async (req, res) => {
-  await db.read()
   const { q } = req.query
-  
+
   if (!q) {
     return res.json({ data: [] })
   }
-  
-  const articles = db.data.articles.filter(a => 
-    a.title.includes(q) || a.content.includes(q)
-  )
-  
-  res.json({ data: articles })
+
+  const { data, error } = await supabase
+    .from('articles')
+    .select('*')
+    .or(`title.ilike.%${q}%,content.ilike.%${q}%`)
+    .limit(20)
+
+  if (error) {
+    return res.status(500).json({ error: error.message })
+  }
+
+  res.json({
+    data: data.map(a => ({
+      ...a,
+      createdAt: a.created_at,
+      publishedAt: a.published_at
+    }))
+  })
 })
 
-const PORT = 3002
+const PORT = process.env.PORT || 3002
 app.listen(PORT, () => {
-  console.log(`✅ API服务器运行在 http://localhost:${PORT}`)
+  console.log(`✅ API服务器运行在端口 ${PORT}`)
 })

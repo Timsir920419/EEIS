@@ -15,6 +15,7 @@
     "add-article": "node scripts/add-article.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.100.1",
     "cheerio": "^1.2.0",
     "lucide-react": "^1.7.0",
     "node-cron": "^4.2.1",
